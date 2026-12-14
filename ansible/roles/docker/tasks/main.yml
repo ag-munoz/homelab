@@ -14,12 +14,17 @@
     state: directory
     mode: '0755'
 
+- name: Comprobar si ya existe la clave GPG de Docker
+  ansible.builtin.stat:
+    path: /etc/apt/keyrings/docker.asc
+  register: docker_gpg_key
+
 - name: Descargar clave GPG oficial del repositorio de Docker
   ansible.builtin.get_url:
     url: https://download.docker.com/linux/debian/gpg
     dest: /etc/apt/keyrings/docker.asc
-    mode: '0644'
-    creates: /etc/apt/keyrings/docker.asc
+    mode: "0644"
+  when: not docker_gpg_key.stat.exists or docker_gpg_key.stat.size == 0
 
 - name: Añadir el repositorio oficial de Docker para Debian Bookworm
   ansible.builtin.apt_repository:
