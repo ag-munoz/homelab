@@ -35,7 +35,7 @@ resource "proxmox_virtual_environment_container" "lxc" {
 
   disk {
     datastore_id = "local-lvm"
-    size         = 8
+    size         = var.disk_size
   }
 
   network_interface {

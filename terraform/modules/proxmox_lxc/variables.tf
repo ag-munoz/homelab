@@ -71,3 +71,9 @@ variable "extra_firewall_rules" {
   }))
   default = []
 }
+
+variable "disk_size" {
+  type        = number
+  description = "Tamaño del disco principal del LXC en GB"
+  default     = 8
+}
