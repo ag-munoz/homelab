@@ -3,6 +3,7 @@ module "lxc_media" {
   hostname     = "media-lxc"
   cores        = 2
   memory       = 2048
+  disk_size      = 18
   ip_address   = "192.168.0.151/24"
   gateway      = "192.168.0.1"
   unprivileged = true
