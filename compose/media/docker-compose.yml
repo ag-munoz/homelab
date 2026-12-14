@@ -15,6 +15,8 @@ services:
       - /dev/dri:/dev/dri
     group_add:
       - "65534"
+    networks:
+      - media_net
     restart: unless-stopped
 
   sonarr:
@@ -29,6 +31,8 @@ services:
     volumes:
       - /opt/media/sonarr/config:/config
       - /mnt/pve/disk1:/data
+    networks:
+      - media_net
     restart: unless-stopped
 
   radarr:
@@ -43,6 +47,8 @@ services:
     volumes:
       - /opt/media/radarr/config:/config
       - /mnt/pve/disk1:/data
+    networks:
+      - media_net
     restart: unless-stopped
 
   bazarr:
@@ -57,8 +63,10 @@ services:
     volumes:
       - /opt/media/bazarr/config:/config
       - /mnt/pve/disk1:/data
+    networks:
+      - media_net
     restart: unless-stopped
-    
+
   prowlarr:
     image: lscr.io/linuxserver/prowlarr:latest
     container_name: prowlarr
@@ -70,6 +78,8 @@ services:
       - "9696:9696"
     volumes:
       - /opt/media/prowlarr/config:/config
+    networks:
+      - media_net
     restart: unless-stopped
 
   qbittorrent:
@@ -88,4 +98,10 @@ services:
     volumes:
       - /opt/media/qbittorrent/config:/config
       - /mnt/pve/disk1:/data
+    networks:
+      - media_net
     restart: unless-stopped
+
+networks:
+  media_net:
+    driver: bridge
