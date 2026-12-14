@@ -111,6 +111,11 @@ resource "proxmox_virtual_environment_firewall_rules" "lxc_firewall" {
     dest    = "0.0.0.0/0"
     comment = "Bloquea todo el trafico entrante"
   }
+  lifecycle {
+    replace_triggered_by = [
+      proxmox_virtual_environment_container.lxc.id
+    ]
+  }
 
 
 }
