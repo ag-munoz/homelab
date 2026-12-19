@@ -117,24 +117,6 @@ services:
       - media_net
     restart: unless-stopped
 
-  flaresolverr:
-    image: ghcr.io/flaresolverr/flaresolverr:latest
-    container_name: flaresolverr
-    environment:
-      - TZ=Europe/Madrid
-      - LOG_LEVEL=info
-      - LOG_HTML=false
-      - CAPTCHA_SOLVER=none
-    ports:
-      - "8191:8191"
-    volumes:
-      - /opt/media/flaresolverr/config:/config
-    tmpfs:
-      - /tmp:size=256M,mode=1777
-    networks:
-      - media_net
-    restart: unless-stopped
-
 networks:
   media_net:
     driver: bridge
