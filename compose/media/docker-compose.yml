@@ -117,17 +117,6 @@ services:
       - media_net
     restart: unless-stopped
 
-  flaresolverr:
-    image: ghcr.io/flaresolverr/flaresolverr:latest
-    container_name: flaresolverr
-    environment:
-      - LOG_LEVEL=info
-    ports:
-      - "127.0.0.1:8191:8191"
-    networks:
-      - media_net
-    restart: unless-stopped
-
 networks:
   media_net:
     driver: bridge
