@@ -39,14 +39,7 @@
   roles:
     - runner
 
-# 5. Despliegue de AppFlowy
-- name: Aprovisionar flowy
-  hosts: flowy_nodes
-  become: true
-  roles:
-    - flowy
-
-# 6. Despliegue de IA
+# 5. Despliegue de IA
 - name: Aprovisionar ia
   hosts: ia_nodes
   become: true
